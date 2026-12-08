@@ -18,6 +18,22 @@ st.set_page_config(
     layout="wide",
 )
 
+# Initialize session state keys once
+st.session_state.setdefault("topic_name", "")
+st.session_state.setdefault("rubric_text", "")
+st.session_state.setdefault("raw_submissions_text", "")
+st.session_state.setdefault("uploader_key", 0)
+
+
+def clear_all_inputs() -> None:
+    """Reset all input fields and previous results so new data can be entered cleanly."""
+    st.session_state["topic_name"] = ""
+    st.session_state["rubric_text"] = ""
+    st.session_state["raw_submissions_text"] = ""
+    st.session_state["uploader_key"] += 1
+    st.session_state.pop("graded_df", None)
+    st.session_state.pop("graded_topic", None)
+
 
 def get_groq_api_key() -> str:
     """Load GROQ_API_KEY from Streamlit Secrets first, then environment variables."""
@@ -97,7 +113,6 @@ def build_excel_bytes(topic_name: str, df: pd.DataFrame, include_feedback: bool 
     ws = wb.active
     ws.title = "Grades"
 
-    # Row 1: Topic Name Banner
     display_topic = topic_name.strip() if topic_name.strip() else "General Assignment"
     ws["A1"] = f"Topic: {display_topic}"
     ws["A1"].font = Font(bold=True, size=13, color="FFFFFF")
@@ -111,7 +126,6 @@ def build_excel_bytes(topic_name: str, df: pd.DataFrame, include_feedback: bool 
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(headers))
     ws.row_dimensions[1].height = 28
 
-    # Row 3: Column Headers
     header_row = 3
     header_fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
     for col_idx, col_name in enumerate(headers, start=1):
@@ -120,7 +134,6 @@ def build_excel_bytes(topic_name: str, df: pd.DataFrame, include_feedback: bool 
         cell.fill = header_fill
         cell.alignment = Alignment(horizontal="center" if col_name != "Student Name" else "left")
 
-    # Data Rows
     for row_offset, (_, row) in enumerate(df.iterrows(), start=1):
         r = header_row + row_offset
         ws.cell(row=r, column=1, value=row["Student Name"])
@@ -130,7 +143,6 @@ def build_excel_bytes(topic_name: str, df: pd.DataFrame, include_feedback: bool 
             fb_cell = ws.cell(row=r, column=4, value=row["Feedback"])
             fb_cell.alignment = Alignment(wrap_text=True)
 
-    # Auto-fit column widths
     ws.column_dimensions["A"].width = 28
     ws.column_dimensions["B"].width = 14
     ws.column_dimensions["C"].width = 18
@@ -150,7 +162,7 @@ st.caption("Bulk grade student submissions automatically and export formatted gr
 api_key = get_groq_api_key()
 if not api_key:
     st.error(
-        "GROQ_API_KEY is not configured. Add `GROQ_API_KEY = \"gsk_...\"` in Streamlit App Settings → Secrets."
+        'GROQ_API_KEY is not configured. Add `GROQ_API_KEY = "gsk_..."` in Streamlit App Settings → Secrets.'
     )
     st.stop()
 
@@ -184,13 +196,24 @@ with st.sidebar:
         index=0,
     )
 
+    st.divider()
+    st.button(
+        "Clear Inputs",
+        type="secondary",
+        use_container_width=True,
+        on_click=clear_all_inputs,
+        help="Wipe topic, rubric, pasted text, uploaded file, and results.",
+    )
+
 topic_name = st.text_input(
     "Assignment Topic Name",
+    key="topic_name",
     placeholder="e.g., Photosynthesis in Plants",
 )
 
 rubric = st.text_area(
     "Grading Rubric / Instructions",
+    key="rubric_text",
     height=130,
     placeholder=(
         "Example: Grade on scientific accuracy (50%), clarity (30%), and examples (20%)."
@@ -206,6 +229,7 @@ with tab_paste:
     delimiter = st.text_input("Submission Separator", value="---")
     raw_text = st.text_area(
         "Paste Assignments (separate each submission using the separator above)",
+        key="raw_submissions_text",
         height=220,
         placeholder=(
             "Student 1 - Hamza: Photosynthesis converts light energy into chemical energy...\n"
@@ -225,6 +249,7 @@ with tab_upload:
     uploaded_file = st.file_uploader(
         "Upload a .csv (with 'student' and 'assignment' columns) or .txt file",
         type=["csv", "txt"],
+        key=f"uploaded_file_{st.session_state['uploader_key']}",
     )
     if uploaded_file is not None:
         submissions.clear()
@@ -286,7 +311,6 @@ if st.button("Grade All Submissions", type="primary", disabled=len(submissions) 
     st.session_state["graded_df"] = pd.DataFrame(results)
     st.session_state["graded_topic"] = topic_name.strip() or "General Assignment"
 
-# Persist results & download button across reruns
 if "graded_df" in st.session_state:
     results_df = st.session_state["graded_df"]
     saved_topic = st.session_state["graded_topic"]
