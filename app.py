@@ -14,6 +14,7 @@ load_dotenv()
 
 st.set_page_config(
     page_title="AI Assignment Bulk Checker",
+    page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded",
 )
