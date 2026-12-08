@@ -346,7 +346,6 @@ if st.session_state["active_nav"] == "About":
         <div class="info-panel">
             <h3>About AI Assignment Bulk Checker</h3>
             <p>This single-page application grades bulk student submissions against a custom rubric using Groq models and exports structured Excel (<code>.xlsx</code>) or CSV grade sheets.</p>
-            <p>Your Groq API key is loaded securely from Streamlit Secrets so it never needs to be entered publicly in the UI.</p>
         </div>
         """,
         unsafe_allow_html=True,
