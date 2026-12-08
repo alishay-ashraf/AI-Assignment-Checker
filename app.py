@@ -14,7 +14,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="AI Assignment Bulk Checker",
-    page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -168,13 +167,30 @@ st.markdown(
         }
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, #0b1026 0%, #171645 65%, #37227a 100%);
-            color: #ffffff;
         }
-        [data-testid="stSidebar"] * {
-            color: #f3f4f6;
+        [data-testid="stSidebar"] .brand-title,
+        [data-testid="stSidebar"] .brand-sub,
+        [data-testid="stSidebar"] .sidebar-footer {
+            color: #ffffff !important;
         }
         [data-testid="stSidebar"] hr {
             border-color: rgba(255, 255, 255, 0.14);
+        }
+        /* Secondary buttons on white background: dark readable text */
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"],
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] * {
+            color: #1e1b4b !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            font-weight: 600 !important;
+        }
+        /* Active / primary button in sidebar: purple fill with crisp white text */
+        [data-testid="stSidebar"] div.stButton > button[kind="primary"],
+        [data-testid="stSidebar"] div.stButton > button[kind="primary"] * {
+            color: #ffffff !important;
+            background: linear-gradient(90deg, #5b46f6 0%, #6d3df2 100%) !important;
+            border: none !important;
+            font-weight: 600 !important;
         }
         .brand-box {
             padding: 6px 4px 14px 4px;
@@ -317,10 +333,9 @@ with st.sidebar:
     )
 
     st.markdown(
-        '<div style="position:fixed; bottom:14px; font-size:0.78rem; color:#a5b4fc;">✦ Powered by AI</div>',
+        '<div class="sidebar-footer" style="margin-top: 18px; font-size: 0.78rem; color: #c7d2fe !important;">✦ Powered by AI</div>',
         unsafe_allow_html=True,
     )
-
 # --- Top Header Bar ---
 status_text = "● Ready to Check" if st.session_state["active_nav"] == "Home" else f"● {st.session_state['active_nav']}"
 st.markdown(
