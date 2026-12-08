@@ -207,15 +207,21 @@ st.markdown(
             border: 1px solid #cbd5e1 !important;
             color: #0f172a !important;
         }
-        [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
-            background-color: #ffffff !important;
-            border-color: #94a3b8 !important;
-        }
         [data-testid="stSidebar"] div.stButton > button[kind="secondary"],
         [data-testid="stSidebar"] div.stButton > button[kind="secondary"] span,
-        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] p {
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] p,
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] div {
             color: #0f172a !important;
             font-weight: 600 !important;
+        }
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover,
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover span,
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover p,
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover div {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            border-color: #a5b4fc !important;
+            color: #0f172a !important;
         }
 
         /* Primary / active sidebar button (Home) */
