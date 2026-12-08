@@ -177,40 +177,61 @@ st.markdown(
         [data-testid="stSidebar"] hr {
             border-color: rgba(255, 255, 255, 0.14);
         }
-        /* Clean, borderless inner text for all sidebar buttons */
+
+        /* Reset inner button wrappers so no extra box appears around text */
+        [data-testid="stSidebar"] div.stButton,
+        [data-testid="stSidebar"] div.stButton > button > div {
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
         [data-testid="stSidebar"] div.stButton > button {
+            width: 100%;
             border-radius: 10px !important;
             padding: 0.55rem 0.9rem !important;
             transition: all 0.2s ease;
         }
-        [data-testid="stSidebar"] div.stButton > button > div,
-        [data-testid="stSidebar"] div.stButton > button p {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
+
+        [data-testid="stSidebar"] div.stButton > button:focus,
+        [data-testid="stSidebar"] div.stButton > button:focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 2px rgba(165, 180, 252, 0.55) !important;
         }
-        /* Inactive sidebar buttons (About, Settings, Help, Clear Inputs) */
+
+        /* Secondary sidebar buttons (About, Settings, Help, Clear Inputs) */
         [data-testid="stSidebar"] div.stButton > button[kind="secondary"] {
-            background-color: rgba(255, 255, 255, 0.08) !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            background-color: #f8fafc !important;
+            background-image: none !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a !important;
         }
         [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
-            background-color: rgba(255, 255, 255, 0.18) !important;
+            background-color: #ffffff !important;
+            border-color: #94a3b8 !important;
         }
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"],
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] span,
         [data-testid="stSidebar"] div.stButton > button[kind="secondary"] p {
-            color: #e2e8f0 !important;
-            font-weight: 500 !important;
+            color: #0f172a !important;
+            font-weight: 600 !important;
         }
-        /* Active sidebar button (Home / selected tab) */
+
+        /* Primary / active sidebar button (Home) */
         [data-testid="stSidebar"] div.stButton > button[kind="primary"] {
             background: linear-gradient(90deg, #5b46f6 0%, #6d3df2 100%) !important;
             border: none !important;
+            color: #ffffff !important;
             box-shadow: 0 4px 12px rgba(91, 70, 246, 0.35) !important;
         }
+        [data-testid="stSidebar"] div.stButton > button[kind="primary"],
+        [data-testid="stSidebar"] div.stButton > button[kind="primary"] span,
         [data-testid="stSidebar"] div.stButton > button[kind="primary"] p {
             color: #ffffff !important;
             font-weight: 600 !important;
         }
+
         .brand-box {
             padding: 6px 4px 14px 4px;
         }
@@ -293,7 +314,6 @@ st.markdown(
             margin-bottom: 18px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
-        /* Main area primary button */
         section.main div.stButton > button[kind="primary"] {
             background: linear-gradient(90deg, #5b46f6 0%, #6d3df2 100%);
             color: #ffffff;
