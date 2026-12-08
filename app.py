@@ -14,7 +14,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="AI Assignment Bulk Checker",
-    page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -349,7 +348,7 @@ with st.sidebar:
     st.markdown(
         """
         <div class="brand-box">
-            <div style="font-size:1.5rem;">🎓</div>
+            <div style="font-size:1.5rem;"></div>
             <div class="brand-title">AI Assignment Bulk Checker</div>
             <div class="brand-sub">Grade • Analyze • Export</div>
         </div>
@@ -370,9 +369,9 @@ with st.sidebar:
 
     st.divider()
     st.button(
-        "🧹  Clear Inputs",
+        "  Clear Inputs",
         key="sidebar_clear_btn",
-        type="secondary",
+        type="primary" if is_active else "secondary",
         use_container_width=True,
         on_click=clear_all_inputs,
         help="Clear topic, rubric, submissions, and results immediately.",
@@ -418,7 +417,7 @@ if st.session_state["active_nav"] == "About":
     st.stop()
 
 if st.session_state["active_nav"] == "Settings":
-    st.markdown('<div class="section-pill">⚙️ Model &amp; Grading Defaults</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-pill"> Model &amp; Grading Defaults</div>', unsafe_allow_html=True)
     with st.container(border=True):
         st.selectbox(
             "Groq Free-Tier Model",
@@ -453,20 +452,20 @@ if st.session_state["active_nav"] == "Help":
     st.stop()
 
 # --- Main Single-Page Grader (Home) ---
-st.markdown('<div class="section-pill">⚙️ Assignment Configuration</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-pill"> Assignment Configuration</div>', unsafe_allow_html=True)
 with st.container(border=True):
     cfg_col1, cfg_col2, cfg_col3 = st.columns([1.2, 2.0, 1.4])
 
     with cfg_col1:
         topic_name = st.text_input(
-            "✏️ Assignment Topic Name",
+            " Assignment Topic Name",
             key="topic_name",
             placeholder="e.g., Photosynthesis in Plants",
         )
 
     with cfg_col2:
         rubric = st.text_area(
-            "📋 Grading Rubric / Instructions",
+            "Grading  Instructions",
             key="rubric_text",
             height=118,
             placeholder="Example: Grade on scientific accuracy (50%), clarity (30%), and examples (20%).",
@@ -476,21 +475,21 @@ with st.container(border=True):
         num_c1, num_c2 = st.columns(2)
         with num_c1:
             max_score = st.number_input(
-                "⭐ Total Marks",
+                " Total Marks",
                 min_value=1,
                 max_value=1000,
                 value=100,
             )
         with num_c2:
             delay_sec = st.number_input(
-                "⏱️ Delay (sec)",
+                " Delay (sec)",
                 min_value=0.0,
                 max_value=10.0,
                 value=2.0,
                 step=0.5,
             )
         output_format = st.selectbox(
-            "📥 Preferred Output Format",
+            " Preferred Output Format",
             options=[
                 "Excel (.xlsx) - Marks Sheet Only",
                 "Excel (.xlsx) - Marks + Feedback",
@@ -564,7 +563,7 @@ with st.container(border=True):
 
 st.write("")
 grade_clicked = st.button(
-    "▶  Grade All Submissions",
+    " Grade All Submissions",
     type="primary",
     use_container_width=True,
     disabled=len(submissions) == 0,
@@ -617,7 +616,7 @@ if "graded_df" in st.session_state:
     saved_topic = st.session_state["graded_topic"]
 
     st.write("")
-    st.markdown(f'<div class="section-pill">📊 Results — {saved_topic}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="section-pill"> Results — {saved_topic}</div>', unsafe_allow_html=True)
     with st.container(border=True):
         summary_cols = ["Student Name", "Total", "Obtained Marks"]
         display_cols = (
