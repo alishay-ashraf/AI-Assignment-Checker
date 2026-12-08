@@ -14,6 +14,7 @@ load_dotenv()
 
 st.set_page_config(
     page_title="AI Assignment Bulk Checker",
+    page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -176,20 +177,38 @@ st.markdown(
         [data-testid="stSidebar"] hr {
             border-color: rgba(255, 255, 255, 0.14);
         }
-        /* Secondary buttons on white background: dark readable text */
-        [data-testid="stSidebar"] div.stButton > button[kind="secondary"],
-        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] * {
-            color: #1e1b4b !important;
-            background-color: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
-            font-weight: 600 !important;
+        /* Clean, borderless inner text for all sidebar buttons */
+        [data-testid="stSidebar"] div.stButton > button {
+            border-radius: 10px !important;
+            padding: 0.55rem 0.9rem !important;
+            transition: all 0.2s ease;
         }
-        /* Active / primary button in sidebar: purple fill with crisp white text */
-        [data-testid="stSidebar"] div.stButton > button[kind="primary"],
-        [data-testid="stSidebar"] div.stButton > button[kind="primary"] * {
-            color: #ffffff !important;
+        [data-testid="stSidebar"] div.stButton > button > div,
+        [data-testid="stSidebar"] div.stButton > button p {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        /* Inactive sidebar buttons (About, Settings, Help, Clear Inputs) */
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        }
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
+            background-color: rgba(255, 255, 255, 0.18) !important;
+        }
+        [data-testid="stSidebar"] div.stButton > button[kind="secondary"] p {
+            color: #e2e8f0 !important;
+            font-weight: 500 !important;
+        }
+        /* Active sidebar button (Home / selected tab) */
+        [data-testid="stSidebar"] div.stButton > button[kind="primary"] {
             background: linear-gradient(90deg, #5b46f6 0%, #6d3df2 100%) !important;
             border: none !important;
+            box-shadow: 0 4px 12px rgba(91, 70, 246, 0.35) !important;
+        }
+        [data-testid="stSidebar"] div.stButton > button[kind="primary"] p {
+            color: #ffffff !important;
             font-weight: 600 !important;
         }
         .brand-box {
@@ -274,7 +293,8 @@ st.markdown(
             margin-bottom: 18px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
-        div.stButton > button[kind="primary"] {
+        /* Main area primary button */
+        section.main div.stButton > button[kind="primary"] {
             background: linear-gradient(90deg, #5b46f6 0%, #6d3df2 100%);
             color: #ffffff;
             border: none;
@@ -283,7 +303,7 @@ st.markdown(
             font-weight: 600;
             font-size: 1rem;
         }
-        div.stButton > button[kind="primary"]:hover {
+        section.main div.stButton > button[kind="primary"]:hover {
             background: linear-gradient(90deg, #4c36e6 0%, #5c2ce0 100%);
         }
     </style>
@@ -336,6 +356,7 @@ with st.sidebar:
         '<div class="sidebar-footer" style="margin-top: 18px; font-size: 0.78rem; color: #c7d2fe !important;">✦ Powered by AI</div>',
         unsafe_allow_html=True,
     )
+
 # --- Top Header Bar ---
 status_text = "● Ready to Check" if st.session_state["active_nav"] == "Home" else f"● {st.session_state['active_nav']}"
 st.markdown(
